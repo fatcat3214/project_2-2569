@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เที่ยวนครนายก - ที่เที่ยว ร้านอาหาร & คาเฟ่</title>
+    <!-- ฟอนต์ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- เชื่อมต่อไฟล์ CSS -->
+    <link rel="stylesheet" href="bifo.css">
+</head>
+<body>
+
+    <!-- แถบเมนูด้านบน (Navbar) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">🌿 นครนายก<span>ไกด์</span></a>
+            <ul class="nav-links">
+                <li><a href="#explore">สำรวจสถานที่</a></li>
+                <li><a href="#itinerary">แพลนเที่ยว 2 วัน 1 คืน</a></li>
+                <li><button id="savedBtn" class="btn-saved">❤️ ทริปโปรด (<span id="savedCount">0</span>)</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ส่วนหัวเว็บ (Hero Section) -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="badge">ใกล้กรุงเทพฯ ขับรถเพียง 1.5 ชม.</span>
+            <h1>สัมผัสธรรมชาติ พักใจที่นครนายก</h1>
+            <p>รวมพิกัดน้ำตก เขื่อน ภูเขา ร้านอาหารพื้นบ้านรสเด็ด และคาเฟ่กลางสวนบรรยากาศดี</p>
+            
+            <!-- ช่องค้นหา -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ค้นหาชื่อสถานที่, อำเภอ, หรือเมนูแนะนำ...">
+                <button id="clearSearch" title="ล้างคำค้นหา">✕</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ส่วนแสดงรายการสถานที่ (Explore Section) -->
+    <main id="explore" class="container main-section">
+        <div class="section-header">
+            <h2>ปักหมุดจุดเช็กอินยอดฮิต</h2>
+            <!-- ปุ่มกรองหมวดหมู่ -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">ทั้งหมด</button>
+                <button class="filter-btn" data-category="travel">🏞️ ที่เที่ยวธรรมชาติ/วัด</button>
+                <button class="filter-btn" data-category="food">🍽️ ร้านอาหาร</button>
+                <button class="filter-btn" data-category="cafe">☕ คาเฟ่ & เครื่องดื่ม</button>
+            </div>
+        </div>
+
+        <!-- พื้นที่แสดงการ์ดสถานที่ (JavaScript จะนำข้อมูลมาใส่ตรงนี้) -->
+        <div id="placesGrid" class="places-grid"></div>
+        
+        <!-- ข้อความเมื่อค้นหาไม่พบ -->
+        <div id="noResults" class="no-results hidden">
+            <p>😢 ไม่พบสถานที่ที่ตรงกับคำค้นหาของคุณ ลองใช้คำอื่นดูนะครับ</p>
+        </div>
+    </main>
+
+    <!-- แนะนำแพลนเที่ยว (Itinerary Section) -->
+    <section id="itinerary" class="itinerary-section">
+        <div class="container">
+            <h2>🗓️ แพลนเที่ยวแนะนำ 2 วัน 1 คืน</h2>
+            <div class="itinerary-grid">
+                <div class="day-card">
+                    <h3>วันที่ 1: สูดอากาศบริสุทธิ์ & คาเฟ่ริมน้ำ</h3>
+                    <ul>
+                        <li><strong>09:30 น.</strong> ไหว้พระขอพรที่ <em>วัดพราหมณี (หลวงพ่อปากแดง)</em></li>
+                        <li><strong>11:30 น.</strong> แวะทานอาหารกลางวันริมน้ำที่ <em>ครัวลมโชย</em></li>
+                        <li><strong>13:30 น.</strong> จิบกาแฟถ่ายรูปชิลล์ๆ ที่ <em>Montreux Cafe' and Farm</em></li>
+                        <li><strong>16:00 น.</strong> ขึ้นชมวิวพระอาทิตย์ตกบนสัน <em>เขื่อนขุนด่านปราการชล</em></li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h3>วันที่ 2: ลุยน้ำตก & เดินสะพานไม้ไผ่</h3>
+                    <ul>
+                        <li><strong>09:00 น.</strong> เล่นน้ำคลายร้อนที่ <em>น้ำตกสาริกา</em> หรือ <em>น้ำตกวังตะไคร้</em></li>
+                        <li><strong>12:00 น.</strong> ทานไก่ย่างส้มตำรสเด็ดบริเวณหน้าน้ำตก</li>
+                        <li><strong>14:00 น.</strong> เดินเล่นถ่ายรูปกลางทุ่งนาที่ <em>สะพานทุ่งนามุ้ย</em></li>
+                        <li><strong>16:00 น.</strong> แวะซื้อของฝากมะยงชิด / ผลไม้ตามฤดูกาลก่อนกลับ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บ (Footer) -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 นครนายกไกด์ - เว็บไซต์แนะนำการท่องเที่ยวและอาหารจังหวัดนครนายก</p>
+        </div>
+    </footer>
+
+    <!-- หน้าต่างแสดงรายละเอียดสถานที่ (Modal) -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn">✕</button>
+            <img id="modalImg" src="" alt="">
+            <div class="modal-body">
+                <span id="modalCategory" class="card-tag"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDistrict" class="district-text"></p>
+                <p id="modalDesc" class="desc-text"></p>
+                <div class="info-box">
+                    <p><strong>🕒 เวลาเปิด-ปิด:</strong> <span id="modalHours"></span></p>
+                    <p><strong>✨ ไฮไลท์แนะนำ:</strong> <span id="modalHighlight"></span></p>
+                </div>
+                <div class="modal-actions">
+                    <a id="modalMapLink" href="#" target="_blank" class="btn-primary">📍 เปิดใน Google Maps</a>
+                    <button id="modalSaveBtn" class="btn-outline">❤️ บันทึกเข้าทริป</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ลิ้นชักแสดงรายการทริปโปรด (Saved Drawer) -->
+    <div id="savedDrawer" class="drawer hidden">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>❤️ รายการทริปโปรดของคุณ</h3>
+                <button id="closeDrawer" class="close-btn">✕</button>
+            </div>
+            <div id="savedList" class="saved-list"></div>
+        </div>
+    </div>
+
+    <!-- เชื่อมต่อไฟล์ JavaScript -->
+    <script src="hadco.js"></script>
+</body>
+</html>
